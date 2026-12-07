@@ -29,11 +29,13 @@ try {
   const output = command('docker', ['compose', 'exec', '-T', 'db', 'sh', '-c', 'pg_isready -U "$POSTGRES_USER" -d "$POSTGRES_DB"']);
   result.database_connectivity = { status: output.includes('accepting connections') ? 'healthy' : 'unhealthy' };
 } catch { result.database_connectivity = { status: 'unhealthy' }; }
-for (const [path, expected] of [['/login', 200], ['/dashboard', 307], ['/api/export/csv', 401]]) {
+for (const [path, expected, marker] of [['/login', 200, null], ['/dashboard', 200, 'NEXT_REDIRECT;replace;/login'], ['/api/export/csv', 401, null]]) {
   try {
     const response = await fetch(new URL(path, origin), { redirect: 'manual', signal: AbortSignal.timeout(10_000) });
+    const body = marker ? await response.text() : '';
     result.http_smoke_tests.push({ path, expected_status: expected, actual_status: response.status,
-      passed: response.status === expected });
+      redirect_marker_found: marker ? body.includes(marker) : null,
+      passed: response.status === expected && (!marker || body.includes(marker)) });
   } catch { result.http_smoke_tests.push({ path, expected_status: expected, actual_status: null, passed: false }); }
 }
 const services = ['app', 'db'];
