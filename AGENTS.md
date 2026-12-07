@@ -18,8 +18,8 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 
 ## Project Guidelines (`client-analytics-portal` / Signalboard)
 - **Stack**: Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 3, Recharts, PostgreSQL 16 (`pg`), `jose` (HS256 JWT), `bcryptjs`, Playwright (E2E + PDF).
-- **Commands**: `docker compose up -d db`, `npm run db:migrate`, `npm run db:seed`, `npm run dev`, `npm test`, `node scripts/screenshots.mjs`.
+- **Commands**: `docker compose -f docker-compose.yml -f docker-compose.demo.yml up -d --build`, `npm run typecheck`, `npm test`, `npm run verify:logs`, `npm run verify:deployment`, `node scripts/screenshots.mjs`. See `DEPLOYMENT.md` for first-time migration and seed commands.
 - **Tenant isolation**: Always resolve the active workspace via `tenantFor(user, requested)` in `src/lib/auth.ts`. Never trust client-supplied `tenant` parameters for `client` role users.
 - **KPI math**: Store raw daily counts/amounts in `daily_metrics`; compute ratios (`ROAS`, `CPA`, `CTR`, `CPC`, `clickToConversion`) from summed totals in `src/lib/analytics.ts`.
-- **CSRF & redirects**: Cookie-authenticated POST routes must check `sameOrigin(req)` and use `redirectUrl(req, path)` from `src/lib/security.ts` (never `new URL(path, req.url)`).
+- **CSRF & redirects**: Cookie-authenticated POST routes must check `sameOrigin(req)` and use `redirectUrl(req, path)` from `src/lib/security.ts`, which uses configured `APP_ORIGIN` and never request Host headers.
 - **Secrets & demo data**: Never commit `.env`, `.env.local`, or real client data. Seed data is synthetic.

@@ -30,5 +30,6 @@
 
 ## Known Limitations & Licensing
 - Synthetic data only; live ad-platform connectors (Google, Meta, LinkedIn) and external warehouse sync are deferred to separate projects.
-- Single static `IMPORT_API_KEY`, no MFA, no login rate limiting, no self-service password reset.
-- `package.json` specifies `"license": "ISC"` and `"private": "true"`, with no standalone `LICENSE` file yet.
+- Single static `IMPORT_API_KEY` and process-local rate limits; no MFA or self-service password reset.
+- Deployment uses bounded persistent JSON logs, a database-backed health endpoint, admin diagnostic export, and a verification script.
+- Package is private. No open-source license has been selected; owner approval is required before choosing one.
