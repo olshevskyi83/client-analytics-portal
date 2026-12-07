@@ -3,9 +3,14 @@ export type Filters={ from:string; to:string; channel:string; campaign:string };
 export type Totals={spend:number;revenue:number;impressions:number;clicks:number;conversions:number;roas:number;cpa:number;ctr:number;cpc:number;clickToConversion:number};
 export type MetricRow={date:string;campaign_id:number;campaign:string;channel:string;spend:number;revenue:number;impressions:number;clicks:number;conversions:number};
 const dateRE=/^\d{4}-\d{2}-\d{2}$/;
+function validDate(s?:string):s is string{
+ if(!s||!dateRE.test(s)) return false;
+ const d=new Date(`${s}T00:00:00Z`);
+ return !Number.isNaN(d.getTime())&&d.toISOString().slice(0,10)===s;
+}
 export function parseFilters(p:Record<string,string|undefined>):Filters{
  const now=new Date(); const end=now.toISOString().slice(0,10); const start=new Date(now.getTime()-29*86400000).toISOString().slice(0,10);
- const from=p.from&&dateRE.test(p.from)?p.from:start; const to=p.to&&dateRE.test(p.to)?p.to:end;
+ const from=validDate(p.from)?p.from:start; const to=validDate(p.to)?p.to:end;
  return {from:from<=to?from:to,to:to>=from?to:from,channel:['Google Ads','Meta Ads','LinkedIn Ads'].includes(p.channel||'')?p.channel!:'',campaign:/^\d+$/.test(p.campaign||'')?p.campaign!:''};
 }
 export function totals(rows:MetricRow[]):Totals{
