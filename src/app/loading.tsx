@@ -1,0 +1,1 @@
+export default function Loading(){return <div className="min-h-screen p-8 animate-pulse"><div className="h-8 w-64 rounded bg-slate-200"/><div className="mt-8 grid gap-4 md:grid-cols-4">{[1,2,3,4].map(x=><div key={x} className="h-32 rounded-xl bg-slate-200"/>)}</div></div>}

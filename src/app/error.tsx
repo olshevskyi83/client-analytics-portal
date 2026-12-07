@@ -1,0 +1,2 @@
+'use client';
+export default function ErrorPage({reset}:{reset:()=>void}){return <main className="flex min-h-screen items-center justify-center"><div className="card p-8 text-center"><h1 className="text-xl font-bold">Something went wrong</h1><p className="my-3 text-slate-500">Please try again. If this persists, check the database connection.</p><button className="btn-primary" onClick={reset}>Try again</button></div></main>}

@@ -1,0 +1,32 @@
+services:
+  app:
+    profiles: [full]
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      DATABASE_URL: postgres://portal:portal_local@db:5432/portal
+      SESSION_SECRET: ${SESSION_SECRET:?Set SESSION_SECRET in .env}
+      IMPORT_API_KEY: ${IMPORT_API_KEY:?Set IMPORT_API_KEY in .env}
+      NEXT_PUBLIC_APP_URL: http://localhost:3000
+    depends_on:
+      db:
+        condition: service_healthy
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: portal
+      POSTGRES_PASSWORD: portal_local
+      POSTGRES_DB: portal
+    ports:
+      - "5432:5432"
+    volumes:
+      - portal_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U portal -d portal"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+volumes:
+  portal_data:
