@@ -2,5 +2,11 @@ node_modules
 .next
 .git
 .env*
+runtime
+logs
+backups
+*.dump
+*.backup
+*.sql.gz
 test-results
 playwright-report

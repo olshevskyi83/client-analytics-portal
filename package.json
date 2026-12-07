@@ -6,14 +6,16 @@
   "scripts": {
     "test": "playwright test",
     "dev": "next dev --hostname 0.0.0.0",
-    "build": "next build",
+    "build": "next build --webpack",
     "start": "next start --hostname 0.0.0.0",
     "db:migrate": "node --env-file=.env.local --import tsx scripts/migrate.ts",
-    "db:seed": "node --env-file=.env.local --import tsx scripts/seed.ts"
+    "db:seed": "node --env-file=.env.local --import tsx scripts/seed.ts",
+    "typecheck": "tsc --noEmit",
+    "verify:deployment": "node scripts/verify-deployment.mjs",
+    "verify:logs": "node scripts/check-logs.mjs"
   },
   "keywords": [],
   "author": "",
-  "license": "ISC",
   "type": "module",
   "dependencies": {
     "bcryptjs": "^3.0.3",
@@ -40,5 +42,5 @@
     "tsx": "^4.23.15",
     "typescript": "^5.9.3"
   },
-  "private": "true"
+  "private": true
 }

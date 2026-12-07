@@ -1,0 +1,5 @@
+# Local-only demo override. The production Compose file does not publish PostgreSQL.
+services:
+  db:
+    ports:
+      - "127.0.0.1:5432:5432"
